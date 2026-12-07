@@ -13,7 +13,7 @@
     "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/near-operation-file-preset": "^6.0.2",
     "@graphql-codegen/typescript": "^7.0.1",
-    "@graphql-codegen/typescript-operations": "^7.0.3",
+    "@graphql-codegen/typescript-operations": "^7.0.4",
     "@storybook/react": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",
     "@types/react": "^19.3.3",
