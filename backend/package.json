@@ -20,7 +20,7 @@
     "dirigera": "^2.1.0",
     "express": "^5.3.0",
     "graphql": "^16.15.0",
-    "graphql-tag": "^2.12.7",
+    "graphql-tag": "^2.13.0",
     "jsonwebtoken": "^9.0.3",
     "ws": "^8.23.1"
   },
