@@ -30,9 +30,14 @@
     "*.{ts,tsx,js,css,md,json,yml}": "prettier --write"
   },
   "allowScripts": {
-    "@apollo/protobufjs@1.2.7": true,
-    "esbuild@0.28.1": true,
-    "fsevents@2.3.3": true,
-    "storybook-addon-remix-react-router@6.1.0": true
+    "@apollo/protobufjs": true,
+    "esbuild": true,
+    "fsevents": true,
+    "storybook-addon-remix-react-router": true
+  },
+  "overrides": {
+    "apollo3-cache-persist": {
+      "@apollo/client": "^4.3.11"
+    }
   }
 }
