@@ -22,7 +22,7 @@
     "graphql": "^17.1.0",
     "graphql-tag": "^2.13.0",
     "jsonwebtoken": "^9.0.3",
-    "ws": "^8.23.2"
+    "ws": "^8.23.3"
   },
   "devDependencies": {
     "@graphql-codegen/cli": "^8.0.0",
