@@ -35,4 +35,6 @@ COPY --from=BUILD /usr/src/app/frontend/build ./frontend/build
 
 WORKDIR /usr/src/app/backend
 
+USER node
+
 CMD ["node", "src/index.ts"]
