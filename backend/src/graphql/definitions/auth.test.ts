@@ -55,5 +55,23 @@ describe('definitions/auth', () => {
         }
       )
     })
+
+    it('should throw a 401 error if more than one login attempt is made', async () => {
+      await assert.rejects(
+        async () =>
+          await auth.resolvers.Mutation?.login?.(
+            {},
+            { password: 'password' },
+            // @ts-ignore
+            { isLoggedIn: false, dirigeraClient: null, loginAttempts: 1 },
+            null
+          ),
+        (error: GraphQLError) => {
+          assert.strictEqual(error.extensions.code, 'UNAUTHENTICATED')
+          assert.deepStrictEqual(error.extensions.http, { status: 401 })
+          return true
+        }
+      )
+    })
   })
 })

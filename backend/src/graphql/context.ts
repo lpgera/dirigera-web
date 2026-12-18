@@ -6,6 +6,7 @@ export type Context = {
   dirigeraClient: DirigeraClient
   homeState: Home | null
   isLoggedIn: Boolean
+  loginAttempts: number
 }
 
 export const getContextFunction =
@@ -18,5 +19,6 @@ export const getContextFunction =
       dirigeraClient,
       homeState,
       isLoggedIn,
+      loginAttempts: 0,
     }
   }
