@@ -75,7 +75,6 @@ jobs:
         uses: chromaui/action@v19
         with:
           workingDir: 'frontend'
-          token: ${{ secrets.GITHUB_TOKEN }}
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
 
   dependabot-auto-merge:
