@@ -9,14 +9,13 @@ const WebSocketUpdateContext = createContext<{
   lastMessage: null,
 })
 
-const wsUrl = (token: string | null) => {
+const UNAUTHORIZED_CLOSE_CODE = 4401
+
+const wsUrl = () => {
   const { href, protocol, port } = window.location
   const url = new URL('websocket', href)
   url.protocol = protocol.replace('http', 'ws')
   url.port = port
-  url.search = new URLSearchParams({
-    token: token ?? '',
-  }).toString()
   return url.toString()
 }
 
@@ -27,9 +26,15 @@ const WebSocketUpdateProvider: React.FC<{ children: ReactElement }> = ({
     state: { token },
   } = useContext(AuthContext)
   const { lastMessage } = useWebSocket(
-    wsUrl(token),
+    wsUrl(),
     {
-      shouldReconnect: () => true,
+      onOpen: (event) => {
+        if (token) {
+          const webSocket = event.target as WebSocket
+          webSocket.send(token)
+        }
+      },
+      shouldReconnect: (event) => event.code !== UNAUTHORIZED_CLOSE_CODE,
     },
     Boolean(token)
   )

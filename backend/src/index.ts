@@ -2,7 +2,7 @@ import express from 'express'
 import path from 'path'
 import http from 'http'
 import tsEnv from '@lpgera/ts-env'
-import { WebSocketServer } from 'ws'
+import { WebSocket, WebSocketServer } from 'ws'
 import bodyParser from 'body-parser'
 import compression from 'compression'
 import type { Socket } from 'net'
@@ -24,18 +24,31 @@ app.get('/', function (_, res) {
 })
 
 const httpServer = http.createServer(app)
-const wss = new WebSocketServer({ noServer: true })
+const wss = new WebSocketServer({ noServer: true, maxPayload: 16 * 1024 })
+const authenticatedClients = new WeakSet<WebSocket>()
+const UNAUTHORIZED_CLOSE_CODE = 4401
+
+wss.on('connection', (ws) => {
+  ws.on('error', console.error)
+
+  const authTimeout = setTimeout(() => ws.terminate(), 10_000)
+
+  ws.once('message', (data, isBinary) => {
+    clearTimeout(authTimeout)
+    if (isBinary || !verify(data.toString())) {
+      ws.close(UNAUTHORIZED_CLOSE_CODE, 'Unauthorized')
+      return
+    }
+    authenticatedClients.add(ws)
+  })
+
+  ws.on('close', () => clearTimeout(authTimeout))
+})
 
 httpServer.on(
   'upgrade',
   (request: http.IncomingMessage, socket: Socket, head: Buffer) => {
-    const url = new URL(request.url ?? '', `http://${request.headers.host}`)
-
-    if (!verify(url.searchParams.get('token') ?? '')) {
-      socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n')
-      socket.destroy()
-      return
-    }
+    socket.on('error', console.error)
 
     wss.handleUpgrade(request, socket, head, function done(ws) {
       wss.emit('connection', ws, request)
@@ -48,7 +61,11 @@ const port = tsEnv.number('PORT') ?? 4000
 const client = await getClient()
 client.startListeningForUpdates((updateEvent) => {
   if (updateEvent.type !== 'pong') {
-    wss.clients.forEach((client) => client.send('update'))
+    wss.clients.forEach((ws) => {
+      if (authenticatedClients.has(ws)) {
+        ws.send('update')
+      }
+    })
   }
 })
 
