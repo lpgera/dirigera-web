@@ -12,7 +12,7 @@
     "@apollo/client": "^4.3.12",
     "@graphql-codegen/cli": "^8.0.1",
     "@graphql-codegen/near-operation-file-preset": "^6.0.2",
-    "@graphql-codegen/typescript": "^7.0.2",
+    "@graphql-codegen/typescript": "^7.0.3",
     "@graphql-codegen/typescript-operations": "^7.0.5",
     "@storybook/react": "^11.1.2",
     "@storybook/react-vite": "^11.1.2",
